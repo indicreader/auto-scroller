@@ -1,0 +1,13 @@
+# Graphify
+graphify-out/
+.graphify/
+
+# IDE/Tools metadata
+.jetro/
+.idea/
+.vscode/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

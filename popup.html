@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfiniteScroll Pro</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12" stroke="url(#logoGlow)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12C16 14.2091 14.2091 16 12 16" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/>
+          <path d="M12 12L15 15" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="logoGlow" x1="2" y1="2" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>InfiniteScroll <span>Pro</span></h1>
+      </div>
+      <button id="optionsBtn" title="Open Settings" class="icon-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main Switcher Card -->
+    <div class="card power-card">
+      <div class="power-info">
+        <span class="status-label">SCROLL STATUS</span>
+        <span id="statusText" class="status-value paused">PAUSED</span>
+      </div>
+      <button id="powerBtn" class="power-button">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+          <line x1="12" y1="2" x2="12" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scroll Speed Card -->
+    <div class="card speed-card">
+      <div class="card-header">
+        <span class="card-title">SCROLL SPEED</span>
+        <span id="speedVal" class="speed-badge">30</span>
+      </div>
+      <div class="slider-container">
+        <span class="slider-label">Slow</span>
+        <input type="range" id="speedSlider" min="1" max="100" value="30" class="speed-slider">
+        <span class="slider-label">Fast</span>
+      </div>
+      <div class="speed-ticks">
+        <span data-speed="15">15</span>
+        <span data-speed="30" class="active">30</span>
+        <span data-speed="50">50</span>
+        <span data-speed="80">80</span>
+      </div>
+    </div>
+
+    <!-- Pager Settings Card -->
+    <div class="card setting-card">
+      <div class="row">
+        <div class="setting-desc">
+          <span class="setting-title">Auto-Pager (Infinite Scroll)</span>
+          <span class="setting-help">Loads & transitions to next page automatically</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="pagerToggle" checked>
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="row divider hidden-settings" id="pagerModeRow">
+        <div class="setting-desc">
+          <span class="setting-title sub">Pagination Mode</span>
+        </div>
+        <div class="button-group">
+          <button id="modeClick" class="group-btn active" title="Simulates click on Next link">Auto-Click</button>
+          <button id="modeAppend" class="group-btn" title="AJAX loads and appends elements to current page">Append page</button>
+        </div>
+      </div>
+
+      <div class="row divider hidden-settings" id="pagerLimitRow">
+        <div class="setting-desc">
+          <span class="setting-title sub">Page Load Limit</span>
+          <span class="setting-help">Stop after N pages (0 = Infinite)</span>
+        </div>
+        <div class="limit-controls">
+          <input type="number" id="pageLimitInput" min="0" max="99" value="0" class="limit-input">
+          <button id="applyLimitBtn" class="btn btn-primary limit-btn">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Site Configuration Card -->
+    <div class="card domain-card">
+      <div class="row">
+        <div class="setting-desc">
+          <span id="currentDomain" class="domain-text">example.com</span>
+          <span class="setting-help">Configure extension status on this domain</span>
+        </div>
+        <button id="domainToggleBtn" class="btn btn-secondary">Enabled</button>
+      </div>
+    </div>
+
+    <!-- Keyboard shortcuts & Info -->
+    <div class="footer-info">
+      <span>Hotkey: <kbd>Alt</kbd> + <kbd>S</kbd> to toggle</span>
+      <span>Double-click empty space to Pause</span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
